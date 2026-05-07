@@ -26,13 +26,13 @@ import jp.co.sss.lms.util.Constants;
 public class AttendanceController {
 
 	@Autowired
-	private StudentAttendanceService studentAttendanceService;
+    private StudentAttendanceService studentAttendanceService;
 	@Autowired
 	private LoginUserDto loginUserDto;
 
 	/**
 	 * 勤怠管理画面 初期表示
-	 * 
+	 * @author 小野寺結芽 – Task.25
 	 * @param lmsUserId
 	 * @param courseId
 	 * @param model
@@ -41,13 +41,21 @@ public class AttendanceController {
 	 */
 	@RequestMapping(path = "/detail", method = RequestMethod.GET)
 	public String index(Model model) {
+	    
+	    try {
+	        // 例外が発生する可能性があるメソッドをtryの中で呼ぶ
+	        boolean hasNotEntered = studentAttendanceService.notEnterCheck();
 
-		// 勤怠一覧の取得
-		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
-				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
-		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
+	        if (hasNotEntered) {
+	            model.addAttribute("showDialog", true);
+	        }
+	    } catch (ParseException e) {
+	        // エラーが発生した場合の処理
+	        e.printStackTrace(); // コンソールにエラー内容を出力
+	        // 必要に応じてエラー画面に飛ばしたり、メッセージを出したりする
+	    }
 
-		return "attendance/detail";
+	    return "attendance/detail";
 	}
 
 	/**

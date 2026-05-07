@@ -3,6 +3,21 @@
   "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
 <mapper namespace="jp.co.sss.lms.mapper.TStudentAttendanceMapper">
 
+    <select id="notEnterCount" resultType="_int">
+    SELECT COUNT(*)
+    FROM t_student_attendance AS t
+    WHERE t.lms_user_id = #{lmsUserId}
+      AND t.delete_flg = #{deleteFlg}
+      <!-- 過去の研修日（当日を含まない）を対象とする -->
+      AND t.training_date &lt; #{trainingDate}
+      AND t.status != 1
+      AND (
+        t.training_start_time IS NULL OR t.training_start_time = ''
+        OR
+        t.training_end_time IS NULL OR t.training_end_time = ''
+      )
+    </select>
+
 	<select id="findByLmsUserId" resultType="jp.co.sss.lms.entity.TStudentAttendance">
 		SELECT * 
 		FROM t_student_attendance

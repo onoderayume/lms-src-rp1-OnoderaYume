@@ -86,6 +86,14 @@
 			const minutes = ('0' + today.getMinutes()).slice(-2);
 			return hours + ':' + minutes;
 		}
+		
+	<!-- 過去日未入力確認ダイアログ_小野寺結芽–Task.25 -->
+    const showMessage = /*[[${showDialog}]]*/ false;
+
+    if (showMessage) {
+        alert("過去日の勤怠に未入力があります。");
+    }
+	
 	</script>
 
 </body>
