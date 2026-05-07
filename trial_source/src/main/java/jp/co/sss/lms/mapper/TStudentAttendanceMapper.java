@@ -16,6 +16,17 @@ import jp.co.sss.lms.entity.TStudentAttendance;
  */
 @Mapper
 public interface TStudentAttendanceMapper {
+	
+	/**
+	 * 勤怠情報（受講生入力）未入力件数取得（LMSユーザーID）
+	 * @author 小野寺結芽 – Task.25
+	 * @param lmsUserId
+	 * @param deleteFlg
+	 * @return 未入力件数
+	 */
+	int notEnterCount(@Param("lmsUserId") Integer lmsUserId,
+                  @Param("deleteFlg") Short deleteFlg, 
+                  @Param("trainingDate") Date trainingDate);
 
 	/**
 	 * 勤怠情報（受講生入力）取得（LMSユーザーID）

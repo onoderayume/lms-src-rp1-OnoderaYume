@@ -43,6 +43,28 @@ public class StudentAttendanceService {
 	private LoginUserDto loginUserDto;
 	@Autowired
 	private TStudentAttendanceMapper tStudentAttendanceMapper;
+	
+	/**
+	 * 勤怠情報（受講生入力）未入力チェック
+	 * 
+	 * @return 未入力件数が1件以上あればtrue、0件ならfalse
+	 * @throws ParseException
+	 */
+	public Boolean notEnterCheck() throws ParseException {
+		// ① 今日の日付を「Date型」として取得
+		Date today = new Date();
+
+		// ② tStudentAttendanceMapper.notEnterCountを呼び出し、未入力件数を取得
+		int notEnterCount = tStudentAttendanceMapper.notEnterCount(
+				loginUserDto.getLmsUserId(), // ログインユーザーのID
+				(short)0, // delete_flg
+				today // training_date (今日より前を判定するための基準日)
+		);
+
+		// ③ 件数が0より大きければtrue、そうでなければfalseを返す
+		return notEnterCount > 0;
+	}
+	
 
 	/**
 	 * 勤怠一覧情報取得
