@@ -12,9 +12,9 @@
       AND t.training_date &lt; #{trainingDate}
       AND t.status != 1
       AND (
-        t.training_start_time IS NULL OR t.training_start_time = ''
-        OR
-        t.training_end_time IS NULL OR t.training_end_time = ''
+        (t.training_start_time IS NULL OR t.training_start_time = '')
+        OR 
+        (t.training_end_time IS NULL OR t.training_end_time = '')
       )
     </select>
 
