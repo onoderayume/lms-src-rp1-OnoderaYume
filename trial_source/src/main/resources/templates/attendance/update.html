@@ -27,8 +27,8 @@
 						<tr>
 							<th class="w140">日付</th>
 							<th class="w140">コース内容</th>
-							<th class="w180">出勤</th>
-							<th class="w180">退勤</th>
+							<th colspan="3">出勤</th>
+							<th colspan="3">退勤</th>
 							<th class="w80">中抜け時間</th>
 							<th class="w70">ステータス</th>
 							<th class="w140">備考</th>
@@ -49,33 +49,33 @@
 								<td class="w140">[[${dailyAttendanceForm.sectionName}]]</td>
 								
 								<!-- 出勤時間（時・分プルダウン） -->
-								<td class="w180">
-									<div class="d-flex align-items-center justify-content-start">
-										<select th:name="|attendanceList[${stat.index}].trainingStartTimeHour|" class="form-control w-auto mr-1">
-											<option th:each="hour : ${attendanceForm.hourMap}" th:value="${hour.key}" th:text="${hour.value}"
-												th:selected="${hour.key == dailyAttendanceForm.trainingStartTimeHour}"></option>
-										</select>
-										<span>：</span>
-										<select th:name="|attendanceList[${stat.index}].trainingStartTimeMinute|" class="form-control w-auto ml-1">
-											<option th:each="minute : ${attendanceForm.minuteMap}" th:value="${minute.key}" th:text="${minute.value}"
-												th:selected="${minute.key == dailyAttendanceForm.trainingStartTimeMinute}"></option>
-										</select>
-									</div>
+								<td class="w70">
+									<select th:name="|attendanceList[${stat.index}].trainingStartTimeHour|" class="form-control">
+										<option th:each="hour : ${attendanceForm.hourMap}" th:value="${hour.key}" th:text="${hour.value}"
+											th:selected="${hour.key == dailyAttendanceForm.trainingStartTimeHour}"></option>
+									</select>
+								</td>
+								<td class="text-center" style="vertical-align: middle;">：</td>
+								<td class="w70">
+									<select th:name="|attendanceList[${stat.index}].trainingStartTimeMinute|" class="form-control">
+										<option th:each="minute : ${attendanceForm.minuteMap}" th:value="${minute.key}" th:text="${minute.value}"
+											th:selected="${minute.key == dailyAttendanceForm.trainingStartTimeMinute}"></option>
+									</select>
 								</td>
 								
 								<!-- 退勤時間（時・分プルダウン） -->
-								<td class="w180">
-									<div class="d-flex align-items-center justify-content-start">
-										<select th:name="|attendanceList[${stat.index}].trainingEndTimeHour|" class="form-control w-auto mr-1">
-											<option th:each="hour : ${attendanceForm.hourMap}" th:value="${hour.key}" th:text="${hour.value}"
-												th:selected="${hour.key == dailyAttendanceForm.trainingEndTimeHour}"></option>
-										</select>
-										<span>：</span>
-										<select th:name="|attendanceList[${stat.index}].trainingEndTimeMinute|" class="form-control w-auto ml-1">
-											<option th:each="minute : ${attendanceForm.minuteMap}" th:value="${minute.key}" th:text="${minute.value}"
-												th:selected="${minute.key == dailyAttendanceForm.trainingEndTimeMinute}"></option>
-										</select>
-									</div>
+								<td class="w70">
+									<select th:name="|attendanceList[${stat.index}].trainingEndTimeHour|" class="form-control">
+										<option th:each="hour : ${attendanceForm.hourMap}" th:value="${hour.key}" th:text="${hour.value}"
+											th:selected="${hour.key == dailyAttendanceForm.trainingEndTimeHour}"></option>
+									</select>
+								</td>
+								<td class="text-center" style="vertical-align: middle;">：</td>
+								<td class="w70">
+									<select th:name="|attendanceList[${stat.index}].trainingEndTimeMinute|" class="form-control">
+										<option th:each="minute : ${attendanceForm.minuteMap}" th:value="${minute.key}" th:text="${minute.value}"
+											th:selected="${minute.key == dailyAttendanceForm.trainingEndTimeMinute}"></option>
+									</select>
 								</td>
 								
 								<!-- 中抜け時間 -->
