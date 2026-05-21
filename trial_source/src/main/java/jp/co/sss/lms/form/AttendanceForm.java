@@ -31,5 +31,12 @@ public class AttendanceForm {
 	private LinkedHashMap<Integer, String> blankTimes;
 	/** 日次の勤怠フォームリスト */
 	private List<DailyAttendanceForm> attendanceList;
+	
+	// --- ここからTask26で追加 ---
+	/** 出退勤時間_時(プルダウン) */
+	private LinkedHashMap<Integer, String> hourMap;
+	/** 出退勤時間_分(プルダウン) */
+	private LinkedHashMap<Integer, String> minuteMap;
+	// --- ここまでTask26で追加 ---
 
 }

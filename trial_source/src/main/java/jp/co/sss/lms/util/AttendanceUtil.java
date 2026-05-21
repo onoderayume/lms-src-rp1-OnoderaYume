@@ -146,5 +146,70 @@ public class AttendanceUtil {
 		}
 		return false;
 	}
+	
+	/**
+	 * 選択肢用の時間マップ取得
+	 * 
+	 * @return 1時間刻みの時間(数値)マップ
+	 */
+	public LinkedHashMap<Integer, String> getHourMap() {
+		LinkedHashMap<Integer, String> map = new LinkedHashMap<>();
+		map.put(null, "");
+		// 0時から23時までループ
+		for (int i = 0; i < 24; i++) {
+			map.put(i, String.format("%02d", i));
+		}
+		return map;
+	}
+
+	/**
+	 * 選択肢用の分マップ取得
+	 * 
+	 * @return 1分刻みの分(数値)マップ
+	 */
+	public LinkedHashMap<Integer, String> getMinuteMap() {
+		LinkedHashMap<Integer, String> map = new LinkedHashMap<>();
+		map.put(null, "");
+		// 0分から59分までループ
+		for (int i = 0; i < 60; i++) {
+			map.put(i, String.format("%02d", i));
+		}
+		return map;
+	}
+
+	/**
+	 * 時刻文字列（"hh:mm"）から時間を抜き出す
+	 * 
+	 * @param timeStr 時刻文字列
+	 * @return 時間（数値）、未入力時はnull
+	 */
+	public Integer getHour(String timeStr) {
+		if (timeStr == null || timeStr.length() < 2) {
+			return null;
+		}
+		try {
+			return Integer.parseInt(timeStr.substring(0, 2));
+		} catch (NumberFormatException e) {
+                // もし「数字じゃない」エラーが起きたら、ここに来る
+			return null;
+		}
+	}
+
+	/**
+	 * 時刻文字列（"hh:mm"）から分を抜き出す
+	 * 
+	 * @param timeStr 時刻文字列
+	 * @return 分（数値）、未入力時はnull
+	 */
+	public Integer getMinute(String timeStr) {
+		if (timeStr == null || timeStr.length() < 5) {
+			return null;
+		}
+		try {
+			return Integer.parseInt(timeStr.substring(3, 5));
+		} catch (NumberFormatException e) {
+			return null;
+		}
+	}
 
 }

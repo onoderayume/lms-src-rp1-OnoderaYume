@@ -46,5 +46,16 @@ public class DailyAttendanceForm {
 	private String courseName;
 	/** インデックス */
 	private String index;
+	
+	// --- ここからTask26で追加 ---
+	/** 出勤時間（時） */
+	private Integer trainingStartTimeHour;
+	/** 出勤時間（分） */
+	private Integer trainingStartTimeMinute;
+	/** 退勤時間（時） */
+	private Integer trainingEndTimeHour;
+	/** 退勤時間（分） */
+	private Integer trainingEndTimeMinute;
+	// --- ここまでTask26で追加 ---
 
 }
