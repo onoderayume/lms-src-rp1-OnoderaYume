@@ -32,7 +32,7 @@ public class AttendanceController {
 
 	/**
 	 * 勤怠管理画面 初期表示
-	 * @author 小野寺結芽 – Task.25
+	 * 
 	 * @param lmsUserId
 	 * @param courseId
 	 * @param model
@@ -46,20 +46,14 @@ public class AttendanceController {
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
 		model.addAttribute("attendanceManagementDtoList", attendanceManagementDtoList);
-	    
-	    try {
-	        // 例外が発生する可能性があるメソッドをtryの中で呼ぶ
-	        boolean hasNotEntered = studentAttendanceService.notEnterCheck();
+		
+	    // @author 小野寺結芽 – Task.25
+		// try-catchを削除し、メソッド呼び出しとModelへの追加を修正
+				boolean hasNotEntered = studentAttendanceService.notEnterCheck();
 
-	        if (hasNotEntered) {
-	            model.addAttribute("showDialog", true);
-	        }
-	    } catch (ParseException e) {
-	        // エラーが発生した場合の処理
-	        e.printStackTrace(); // コンソールにエラー内容を出力
-	        // 必要に応じてエラー画面に飛ばしたり、メッセージを出したりする
-	    }
-
+				// if文を削除し、booleanの結果をダイレクトに設定
+				model.addAttribute("showDialog", hasNotEntered);
+				
 	    return "attendance/detail";
 	}
 
