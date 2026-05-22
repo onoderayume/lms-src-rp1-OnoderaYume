@@ -19,6 +19,7 @@ public interface TStudentAttendanceMapper {
 	
 	/**
 	 * 勤怠情報（受講生入力）未入力件数取得（LMSユーザーID）
+	 * 
 	 * @author 小野寺結芽 – Task.25
 	 * @param lmsUserId
 	 * @param deleteFlg

@@ -1,6 +1,7 @@
 package jp.co.sss.lms.service;
 
 import java.text.ParseException;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
@@ -52,17 +53,25 @@ public class StudentAttendanceService {
 	 * @throws ParseException
 	 */
 	public Boolean notEnterCheck() throws ParseException {
-		// ① 今日の日付を「Date型」として取得
+		// a. SimpleDateFormatクラスでフォーマットパターンを設定する
+		SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd");
+
+		// b. 現在日付を取得
 		Date today = new Date();
 
-		// ② tStudentAttendanceMapper.notEnterCountを呼び出し、未入力件数を取得
+		// 時分秒を切り捨てるため、一度文字列にしてからDate型に戻す
+		String todayStr = sdf.format(today);
+		Date todayOnly = sdf.parse(todayStr);
+
+		// 未入力件数を取得
+		// 第3引数を時分秒をクリアした「todayOnly」に変更
 		int notEnterCount = tStudentAttendanceMapper.notEnterCount(
 				loginUserDto.getLmsUserId(), // ログインユーザーのID
 				Constants.DB_FLG_FALSE, 
-				today // training_date (今日より前を判定するための基準日)
+				todayOnly // training_date (今日より前を判定するための基準日)
 		);
 
-		// ③ 件数が0より大きければtrue、そうでなければfalseを返す
+		// 件数が0より大きければtrue、そうでなければfalseを返す
 		return notEnterCount > 0;
 	}
 	
