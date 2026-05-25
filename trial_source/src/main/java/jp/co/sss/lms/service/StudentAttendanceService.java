@@ -250,7 +250,7 @@ public class StudentAttendanceService {
 		attendanceForm.setLmsUserId(loginUserDto.getLmsUserId());
 		attendanceForm.setUserName(loginUserDto.getUserName());
 		attendanceForm.setLeaveFlg(loginUserDto.getLeaveFlg());
-		// ここからTask26
+		// ここからTask26 @author 小野寺結芽
 		attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 		attendanceForm.setHourMap(attendanceUtil.getHourMap());
 		attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
@@ -279,7 +279,7 @@ public class StudentAttendanceService {
 				dailyAttendanceForm.setBlankTimeValue(String.valueOf(
 						attendanceUtil.calcBlankTime(attendanceManagementDto.getBlankTime())));
 			}
-			// ここからTask26
+			// ここからTask26 @author 小野寺結芽
 			// DTOから取得した文字列("hh:mm")を、時と分に分解してFormの各変数にセット
 			String startTime = attendanceManagementDto.getTrainingStartTime();
 			dailyAttendanceForm.setTrainingStartTimeHour(attendanceUtil.getHour(startTime));

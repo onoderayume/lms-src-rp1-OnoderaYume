@@ -150,6 +150,7 @@ public class AttendanceUtil {
 	/**
 	 * 選択肢用の時間マップ取得
 	 * 
+	 * @author 小野寺結芽–Task.26
 	 * @return 1時間刻みの時間(数値)マップ
 	 */
 	public LinkedHashMap<Integer, String> getHourMap() {
@@ -165,6 +166,7 @@ public class AttendanceUtil {
 	/**
 	 * 選択肢用の分マップ取得
 	 * 
+	 * @author 小野寺結芽–Task.26
 	 * @return 1分刻みの分(数値)マップ
 	 */
 	public LinkedHashMap<Integer, String> getMinuteMap() {
@@ -180,6 +182,7 @@ public class AttendanceUtil {
 	/**
 	 * 時刻文字列（"hh:mm"）から時間を抜き出す
 	 * 
+	 * @author 小野寺結芽–Task.26
 	 * @param timeStr 時刻文字列
 	 * @return 時間（数値）、未入力時はnull
 	 */
@@ -198,6 +201,7 @@ public class AttendanceUtil {
 	/**
 	 * 時刻文字列（"hh:mm"）から分を抜き出す
 	 * 
+	 * @author 小野寺結芽–Task.26
 	 * @param timeStr 時刻文字列
 	 * @return 分（数値）、未入力時はnull
 	 */

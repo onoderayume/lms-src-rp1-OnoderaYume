@@ -27,8 +27,9 @@
 						<tr>
 							<th class="w140">日付</th>
 							<th class="w140">コース内容</th>
-							<th colspan="3">出勤</th>
-							<th colspan="3">退勤</th>
+							<th class="w60"></th>							
+							<th class="w180" colspan="3">出勤</th>
+							<th class="w180" colspan="3">退勤</th>
 							<th class="w80">中抜け時間</th>
 							<th class="w70">ステータス</th>
 							<th class="w140">備考</th>
@@ -48,7 +49,12 @@
 								<td class="w140">[[${dailyAttendanceForm.dispTrainingDate}]]</td>
 								<td class="w140">[[${dailyAttendanceForm.sectionName}]]</td>
 								
-								<!-- 出勤時間（時・分プルダウン） -->
+								<!-- 「定時」ボタン @author 小野寺結芽–Task.28 -->
+								<td class="w60 text-center" style="vertical-align: middle;">
+									<input type="button" class="btn btn-success" value="定時" th:onclick="|setRegularTime(${stat.index})|" />
+								</td>
+								
+								<!-- 出勤時間（時・分プルダウン）@author 小野寺結芽–Task.26 -->
 								<td class="w70">
 									<select th:name="|attendanceList[${stat.index}].trainingStartTimeHour|" class="form-control">
 										<option th:each="hour : ${attendanceForm.hourMap}" th:value="${hour.key}" th:text="${hour.value}"
@@ -63,7 +69,7 @@
 									</select>
 								</td>
 								
-								<!-- 退勤時間（時・分プルダウン） -->
+								<!-- 退勤時間（時・分プルダウン）@author 小野寺結芽–Task.26 -->
 								<td class="w70">
 									<select th:name="|attendanceList[${stat.index}].trainingEndTimeHour|" class="form-control">
 										<option th:each="hour : ${attendanceForm.hourMap}" th:value="${hour.key}" th:text="${hour.value}"
@@ -78,7 +84,6 @@
 									</select>
 								</td>
 								
-								<!-- 中抜け時間 -->
 								<td class="w80">
 									<select th:name="|attendanceList[${stat.index}].blankTime|" class="form-control">
 										<option th:each="blankTime : ${attendanceForm.blankTimes}" th:value="${blankTime.key}" th:inline="text" class="form-control" 
@@ -107,6 +112,22 @@
 			</form>
 		</div>
 	</div>
+	
+	<!-- 「定時」ボタン @author 小野寺結芽–Task.28 -->
+	<script th:inline="javascript">
+    function setRegularTime(index) {
+        // 該当行の出勤・退勤のセレクトボックスをname属性から取得
+        const startHour = document.querySelector(`select[name="attendanceList[${index}].trainingStartTimeHour"]`);
+        const startMinute = document.querySelector(`select[name="attendanceList[${index}].trainingStartTimeMinute"]`);
+        const endHour = document.querySelector(`select[name="attendanceList[${index}].trainingEndTimeHour"]`);
+        const endMinute = document.querySelector(`select[name="attendanceList[${index}].trainingEndTimeMinute"]`);
+
+        if (startHour) startHour.value = "9";
+        if (startMinute) startMinute.value = "0";
+        if (endHour) endHour.value = "18";
+        if (endMinute) endMinute.value = "0";
+    }
+    </script>
 
 </body>
 </html>
