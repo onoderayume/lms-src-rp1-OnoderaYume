@@ -6,6 +6,30 @@
 <title>勤怠情報変更｜LMS</title>
 </head>
 <body>
+    <style>
+	    /* 一覧のスクロール表示 @author 小野寺結芽–Task.29 */
+	    /* スクロールエリアを確保するための設定 */
+	    /* <tbody> をブロック要素（display: block）にする */
+	    .scrollable-table {
+		    display: block;
+		    width: 100%;
+	    }
+	    .scrollable-table thead,
+	    .scrollable-table tbody tr {
+		    display: table;
+		    width: 100%;
+		    table-layout: fixed; /* ヘッダーとデータ行を同じ幅にする */
+	    }
+	    .scrollable-table tbody {
+		    display: block;
+		    overflow-y: scroll; /* 縦スクロール */
+		    height: 560px;      /* 10日分相当の高さ */
+	    }
+	    /* スクロールバーの幅の分、ヘッダーの右側に余白を持たせる */
+	    .scrollable-table thead {
+		    width: calc(100% - 17px);
+	    }
+    </style>
 
 	<th:block th:if="${session.loginUserDto.role == '0001'}">
 		<h2>勤怠管理</h2>
@@ -22,7 +46,7 @@
 		<div class="bs-component col-sm-12">
 
 			<form th:action="@{/attendance/update}" method="post">
-				<table class="table table-hover dataTable no-footer">
+				<table class="table table-hover dataTable no-footer scrollable-table">
 					<thead>
 						<tr>
 							<th class="w140">日付</th>
