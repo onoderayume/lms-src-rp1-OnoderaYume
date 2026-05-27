@@ -47,7 +47,7 @@ public class DailyAttendanceForm {
 	/** インデックス */
 	private String index;
 	
-	// --- ここからTask26で追加 ---
+	// @author 小野寺結芽 _ Task.26
 	/** 出勤時間（時） */
 	private Integer trainingStartTimeHour;
 	/** 出勤時間（分） */
@@ -56,6 +56,6 @@ public class DailyAttendanceForm {
 	private Integer trainingEndTimeHour;
 	/** 退勤時間（分） */
 	private Integer trainingEndTimeMinute;
-	// --- ここまでTask26で追加 ---
+	// --- ここまでTask.26 ---
 
 }
