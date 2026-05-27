@@ -9,6 +9,7 @@ import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.validation.BindingResult;
 
 import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
@@ -75,6 +76,35 @@ public class StudentAttendanceService {
 		return notEnterCount > 0;
 	}
 	
+	/**
+	 * 勤怠更新時の入力チェック
+	 * 
+	 * @author 小野寺結芽 _ Task.27
+	 * @param attendanceForm フォーム
+	 * @param result バリデーション結果
+	 */
+	public void updateInputCheck(AttendanceForm attendanceForm, BindingResult result) {
+		
+		// 日次の勤怠フォームリスト取得
+	    List<DailyAttendanceForm> list = attendanceForm.getAttendanceList();
+	    if (list == null) return;
+
+	        // 1. 備考の文字数チェックmaxlength
+
+
+	        // 2. 時・分の片側未入力チェックinput.invalid
+
+
+	        // 3. 「出勤なし、退勤あり」の矛盾チェックattendance.punchInEmpty
+
+
+	        // 4. 出勤 ＞ 退勤 の矛盾チェック（エラーがまだない場合のみ実施）trainingTimeRange
+
+	            
+	            // 5. 中抜け時間の妥当性チェックblankTimeError
+
+	}
+	// ここまでTask.27
 
 	/**
 	 * 勤怠一覧情報取得

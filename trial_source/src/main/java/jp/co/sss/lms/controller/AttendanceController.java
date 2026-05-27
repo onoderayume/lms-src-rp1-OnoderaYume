@@ -14,6 +14,7 @@ import jp.co.sss.lms.dto.AttendanceManagementDto;
 import jp.co.sss.lms.dto.LoginUserDto;
 import jp.co.sss.lms.form.AttendanceForm;
 import jp.co.sss.lms.service.StudentAttendanceService;
+import jp.co.sss.lms.util.AttendanceUtil;
 import jp.co.sss.lms.util.Constants;
 
 /**
@@ -29,6 +30,8 @@ public class AttendanceController {
     private StudentAttendanceService studentAttendanceService;
 	@Autowired
 	private LoginUserDto loginUserDto;
+	@Autowired
+	private AttendanceUtil attendanceUtil;
 
 	/**
 	 * 勤怠管理画面 初期表示
@@ -139,10 +142,26 @@ public class AttendanceController {
 	@RequestMapping(path = "/update", params = "complete", method = RequestMethod.POST)
 	public String complete(AttendanceForm attendanceForm, Model model, BindingResult result)
 			throws ParseException {
+		
+		// @author 小野寺結芽 _ Task.27
+	    // Service側でロジックチェックを実行し、エラーがあればBindingResultに追加
+	    studentAttendanceService.updateInputCheck(attendanceForm, result);
 
-		// 更新
+	    if (result.hasErrors()) {
+	        // エラーがある場合：再表示用にマップを再セット(プルダウンの中身が消えてしまうのを防ぐため)
+	        attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
+	        attendanceForm.setHourMap(attendanceUtil.getHourMap());
+	        attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());
+	        
+	        model.addAttribute("attendanceForm", attendanceForm);
+	        return "attendance/update"; // 編集画面に戻る
+	    }
+	    // ここまでTask.27
+
+		// エラーがない場合：更新実行
 		String message = studentAttendanceService.update(attendanceForm);
 		model.addAttribute("message", message);
+				
 		// 一覧の再取得
 		List<AttendanceManagementDto> attendanceManagementDtoList = studentAttendanceService
 				.getAttendanceManagement(loginUserDto.getCourseId(), loginUserDto.getLmsUserId());
