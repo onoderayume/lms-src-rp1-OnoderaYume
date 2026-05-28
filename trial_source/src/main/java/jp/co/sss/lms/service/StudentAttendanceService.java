@@ -95,7 +95,7 @@ public class StudentAttendanceService {
             DailyAttendanceForm dailyForm = list.get(i);
             
             // パス全体（1行目の備考欄）の、プレフィックス（1行目の）の部分 
-            // 例: attendanceList[0].note
+            // 例: attendanceList[0].note(どの行のエラーかを識別させるため)
             String pathPrefix = "attendanceList[" + i + "].";
             
             // あとで使う値をローカル変数(一時的に使う)に整理
