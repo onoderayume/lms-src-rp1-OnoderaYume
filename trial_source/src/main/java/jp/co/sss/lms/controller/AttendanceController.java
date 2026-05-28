@@ -144,11 +144,11 @@ public class AttendanceController {
 			throws ParseException {
 		
 		// @author 小野寺結芽 _ Task.27
-	    // Service側でロジックチェックを実行し、エラーがあればBindingResultに追加
+	    // Service側で入力チェックを実行し、エラーがあればBindingResultに追加
 	    studentAttendanceService.updateInputCheck(attendanceForm, result);
 
 	    if (result.hasErrors()) {
-	        // エラーがある場合：再表示用にマップを再セット(プルダウンの中身が消えてしまうのを防ぐため)
+	        // エラーがある場合：再表示用にプルダウンを再セット
 	        attendanceForm.setBlankTimes(attendanceUtil.setBlankTime());
 	        attendanceForm.setHourMap(attendanceUtil.getHourMap());
 	        attendanceForm.setMinuteMap(attendanceUtil.getMinuteMap());

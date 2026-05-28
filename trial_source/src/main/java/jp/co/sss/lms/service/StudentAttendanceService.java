@@ -89,22 +89,89 @@ public class StudentAttendanceService {
 	    List<DailyAttendanceForm> list = attendanceForm.getAttendanceList();
 	    if (list == null) return;
 
-	        // 1. 備考の文字数チェックmaxlength
+	    //リストの件数分、チェックを行う
+        for (int i = 0; i < list.size(); i++) {
+            // 「i番目（特定の日）のデータ」を1日分だけ取り出してdailyFormに代入
+            DailyAttendanceForm dailyForm = list.get(i);
+            
+            // パス全体（1行目の備考欄）の、プレフィックス（1行目の）の部分 
+            // 例: attendanceList[0].note
+            String pathPrefix = "attendanceList[" + i + "].";
+            
+            // あとで使う値をローカル変数(一時的に使う)に整理
+            String note = dailyForm.getNote(); // 備考
+            Integer startHour = dailyForm.getTrainingStartTimeHour(); // 出勤hour
+            Integer startMin = dailyForm.getTrainingStartTimeMinute(); // 出勤minute
+            Integer endHour = dailyForm.getTrainingEndTimeHour(); // 退勤hour
+            Integer endMin = dailyForm.getTrainingEndTimeMinute(); // 退勤minute
+            Integer blankTime = dailyForm.getBlankTime(); //中抜けor休憩
 
+            // 1. 備考の文字数チェック
+            // maxlength「{0}の長さが最大値({1})を超えています。」
+            if (note != null && note.length() > 100) {
+                // 引数: 何行目の備考、メッセージID、メッセージの引数{0}{1}、デフォルトメッセージ
+                result.rejectValue(pathPrefix + "note", "maxlength", new Object[]{"備考", 100}, null);
+                // Object[]：型の違うデータ（文字列と数字）を配列にして扱う
+            }
 
-	        // 2. 時・分の片側未入力チェックinput.invalid
+            // 2. 時・分の片側未入力チェック
+            // input.invalid「{0}が正しく入力されていません。」 
+            boolean hasStartError = false; // 出勤エラー
+            boolean hasEndError = false; // 退勤エラー
 
+            // 出勤時間(hh:mm)の片側未入力チェック
+            if ((startHour != null && startMin == null) || (startHour == null && startMin != null)) {
+                result.rejectValue(pathPrefix + "trainingStartTimeHour", "input.invalid", new Object[]{"出勤時間"}, null);
+                hasStartError = true; // この日に出勤の入力エラーがあったことを記憶しておくためのフラグ
+            }
 
-	        // 3. 「出勤なし、退勤あり」の矛盾チェックattendance.punchInEmpty
+            // 退勤時間(hh:mm)の片側未入力チェック
+            if ((endHour != null && endMin == null) || (endHour == null && endMin != null)) {
+                result.rejectValue(pathPrefix + "trainingEndTimeHour", "input.invalid", new Object[]{"退勤時間"}, null);
+                hasEndError = true; // この日に退勤の入力エラーがあったことを記憶しておくためのフラグ
+            }
 
+            // 3. 「出勤なし、退勤あり」の矛盾チェック
+            // attendance.punchInEmpty「出勤情報がないため退勤情報を入力出来ません」
+            boolean isStartEmpty = (startHour == null && startMin == null); // 出勤時分ないのに
+            boolean isEndExist = (endHour != null && endMin != null); // 退勤時分はある
 
-	        // 4. 出勤 ＞ 退勤 の矛盾チェック（エラーがまだない場合のみ実施）trainingTimeRange
+            if (isStartEmpty && isEndExist) {
+                result.rejectValue(pathPrefix + "trainingEndTimeHour", "attendance.punchInEmpty", null, null); // パンチイン:出勤打刻
+                continue; // この行で致命的な矛盾があるため、以降はスキップして次の日のループへ
+            }
 
-	            
-	            // 5. 中抜け時間の妥当性チェックblankTimeError
+            // 4. 出勤＞退勤の矛盾チェック（エラーがまだない場合のみ実施）
+            // attendance.trainingTimeRange「退勤時刻[{0}]は出勤時刻[{1}]より後でなければいけません。」
+            boolean isStartExist = (startHour != null && startMin != null); // 出勤時分、入力済み
+            
+            if (!hasStartError && !hasEndError && isStartExist && isEndExist) { // 片側入力エラーがなく、かつ出勤・退勤のどちらも入力されている場合
+                // 分単位に換算して大小を比較
+                int startTotalMinutes = (startHour * 60) + startMin; // 例：09:00 → 540分
+                int endTotalMinutes = (endHour * 60) + endMin; // 例：18:00 → 1080分
 
+                if (startTotalMinutes >= endTotalMinutes) { // 矛盾
+                    // 表示用文字列の作成
+                    String startTimeStr = String.format("%02d:%02d", startHour, startMin); // (例: "09:00")出勤時刻[{1}]
+                    String endTimeStr = String.format("%02d:%02d", endHour, endMin); // (例: "18:00")退勤時刻[{0}]
+                    
+                    result.rejectValue(pathPrefix + "trainingEndTimeHour", "attendance.trainingTimeRange", new Object[]{endTimeStr, startTimeStr}, null);
+                    continue; // 時刻が不正なので、次のチェックはスキップして次の日のループへ
+                }
+
+                // 5. 中抜け時間の妥当性チェック
+                // attendance.blankTimeError「中抜け時間が勤務時間を超えています。」
+                if (blankTime != null) {
+                    // 勤務時間（出退勤の差分）を計算
+                    int workMinutes = endTotalMinutes - startTotalMinutes;
+                    
+                    if (blankTime > workMinutes) { // 矛盾
+                        result.rejectValue(pathPrefix + "blankTime", "attendance.blankTimeError", null, null);
+                    }
+                }
+            }
+        }
 	}
-	// ここまでTask.27
 
 	/**
 	 * 勤怠一覧情報取得
