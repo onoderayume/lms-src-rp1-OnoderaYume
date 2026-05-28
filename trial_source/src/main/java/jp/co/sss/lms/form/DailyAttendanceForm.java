@@ -48,7 +48,7 @@ public class DailyAttendanceForm {
 	private String index;
 	
 	// @author 小野寺結芽 _ Task.26
-	/** 出勤時間（時） */
+	/** 出勤時間（時） プルダウンから選択された値を受け取る */
 	private Integer trainingStartTimeHour;
 	/** 出勤時間（分） */
 	private Integer trainingStartTimeMinute;
